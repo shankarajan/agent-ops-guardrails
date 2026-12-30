@@ -28,22 +28,13 @@ audit entries: 7 | intact: True
 
 ![Workflow from a request, through an AI agent and the approval gate, to an infrastructure action](docs/architecture.svg)
 
-The products in white tiles show where the gate fits. Connectors to them are not included.
+Open and edit in draw.io: [architecture](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fshankarajan%2Fagent-ops-guardrails%2Fmain%2Fdocs%2Farchitecture.drawio) · [workflow](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fshankarajan%2Fagent-ops-guardrails%2Fmain%2Fdocs%2Fworkflow.drawio)
+
+Tiles on a blue background are in this project. The other products show where the gate fits, and connectors to them are not included.
 
 ### Inside the gate
 
-```mermaid
-flowchart LR
-    A[AI agent] --> G{Allow-listed<br/>action and target?}
-    G -- No --> D[Denied]
-    G -- Read --> R[Run]
-    G -- Write --> H{Human approval}
-    H -- Approved --> R
-    H -- Rejected --> X[Not run]
-    D --> L[(Audit log)]
-    R --> L
-    X --> L
-```
+![Inside the approval gate, as a flowchart](docs/workflow.svg)
 
 ## How a request is decided
 
@@ -156,7 +147,7 @@ agent-ops-guardrails/
 │   ├── policy.py                who the agent is and what it may do
 │   ├── gate.py                  allow, hold or deny
 │   └── audit.py                 hash-chained log
-├── docs/architecture.svg
+├── docs/               diagrams, as images and editable draw.io files
 ├── examples/restart_service.py
 ├── tests/test_guardrails.py
 └── LICENSE
@@ -181,4 +172,4 @@ Issues and pull requests are welcome. Please leave out credentials, account IDs 
 
 ## License and trademarks
 
-[MIT](LICENSE). This is an independent project, not affiliated with or endorsed by any vendor named here. Product names are trademarks of their owners.
+[MIT](LICENSE). This is an independent project, not affiliated with or endorsed by any vendor named here. Diagrams were made with draw.io. Product names and icons belong to their owners.
